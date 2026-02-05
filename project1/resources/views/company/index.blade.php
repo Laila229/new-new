@@ -44,7 +44,7 @@
 
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="green-text fw-bold mb-0">👥 الموظفين</h3>
+        <h3 class="green-text fw-bold mb-0"> الموظفين</h3>
         <a href="{{ route('company.employees.create') }}" class="btn action-btn">
             ➕ إضافة موظف
         </a>

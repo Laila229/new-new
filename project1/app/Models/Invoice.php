@@ -12,12 +12,12 @@ class Invoice extends Model
         'printed_by',
         'printed_count',
         'is_printed',
-       'phone',
-       'governorate',
-       'address',
-       'product',
-       'warranty_period',
-       'notes',
+        'phone',
+        'governorate',
+        'address',
+        'product',
+        'warranty_period',
+        'notes',
     ];
 
      public function company()

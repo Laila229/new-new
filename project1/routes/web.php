@@ -3,6 +3,7 @@
 use App\Http\Controllers\Company\CompanyDashboardController;
 use App\Http\Controllers\Company\EmployeeController as CompanyEmployeeController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\EmployeeInvoiceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperAdmin\CompanyController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
@@ -71,13 +72,29 @@ Route::middleware(['auth', 'company_admin'])
         
     });
 
-    Route::middleware(['auth','employee'])
-    ->prefix('employee')
-    ->name('employee.')
-    ->group(function(){
-        Route::get('/dashboard', [EmployeeDashboardController::class,'index'])->name('dashboard');
-        Route::resource('invoices', EmployeeInvoiceController::class);
+
+Route::middleware(['auth', 'role:employee'])->group(function () {
+
+    // Dashboard الموظف
+    Route::get('/employee/dashboard', [EmployeeInvoiceController::class, 'dashboard'])
+        ->name('employee.dashboard');
+
+    // إنشاء فاتورة
+    Route::middleware('permission:create')->group(function () {
+        Route::get('/employee/invoice/create', [EmployeeInvoiceController::class, 'create'])
+            ->name('employee.create_invoice');
+        Route::post('/employee/invoice/store', [EmployeeInvoiceController::class, 'store'])
+            ->name('employee.store_invoice');
     });
+
+    // طباعة فاتورة
+    Route::middleware('permission:print')->group(function () {
+        Route::get('/employee/invoice/print', [EmployeeInvoiceController::class, 'printList'])
+            ->name('employee.print_invoices');
+        Route::post('/employee/invoice/print', [EmployeeInvoiceController::class, 'printSelected'])
+            ->name('employee.print_selected_invoices');
+    });
+});
 
 
 

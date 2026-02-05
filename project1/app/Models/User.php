@@ -18,9 +18,14 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+    'name',
+    'email',
+    'password',
+    'role',
+    'can_create',
+    'can_print',
+    'is_active',
+    'phone',
     ];
 
     /**
@@ -45,6 +50,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+public function employee()
+{
+    return $this->hasOne(Employee::class, 'email', 'email'); 
+}
 
 public function company()
 {

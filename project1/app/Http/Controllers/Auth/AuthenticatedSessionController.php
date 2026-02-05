@@ -37,6 +37,10 @@ public function store(LoginRequest $request): RedirectResponse
         return redirect()->route('company.dashboard');
     }
 
+        if ($user->role === 'employee') {
+        return redirect()->route('employee.dashboard');
+    }
+
     return redirect('/');
 }
     /**

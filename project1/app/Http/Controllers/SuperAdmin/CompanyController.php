@@ -33,6 +33,10 @@ class CompanyController extends Controller
         'email' => $request->email,
         'password' => \Illuminate\Support\Facades\Hash::make($request->password),
         'role' => 'company_admin',
+        'can_create' => $request->can_create ?? false,
+        'can_print' => $request->can_print ?? false,
+        'is_active' => true,
+        'phone' => $request->phone ?? null,
     ]);
 
     //  Create company linked to that user

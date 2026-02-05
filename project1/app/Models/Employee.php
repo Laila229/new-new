@@ -6,16 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
-        protected $fillable = [
-            'company_id',
-            'name',
-            'email',
-           'password',
-           'phone',
-           'can_create',
-           'can_print',
-           'is_admin',
-           'is_active',
+       protected $fillable = [
+        'company_id',
+        'name',
+        'email',
+        'password',
+        'phone',
+        'can_create',
+        'can_print',
+        'is_active',
+    ];
+
+    // تحويل الحقول للبوليان تلقائيًا
+    protected $casts = [
+        'can_create' => 'boolean',
+        'can_print'  => 'boolean',
+        'is_active'  => 'boolean',
     ];
       protected $hidden = ['password'];
 
@@ -33,4 +39,19 @@ class Employee extends Model
     {
         return $this->hasMany(Invoice::class, 'printed_by');
     }
+
+    public function canCreate(): bool
+{
+    return $this->can_create && $this->is_active;
+}
+
+public function canPrint(): bool
+{
+    return $this->can_print && $this->is_active;
+}
+
+public function isActive(): bool
+{
+    return $this->is_active;
+}
 }

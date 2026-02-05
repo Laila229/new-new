@@ -17,6 +17,11 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('employee');
+            $table->boolean('can_create')->default(false);
+            $table->boolean('can_print')->default(false);
+            $table->boolean('is_active')->default(true);
+            $table->string('phone')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
@@ -45,5 +50,6 @@ return new class extends Migration
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        schema::dropColumn(['role', 'can_create', 'can_print', 'is_active', 'phone']);
     }
 };

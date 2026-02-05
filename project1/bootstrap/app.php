@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
             $middleware->alias([
         'super_admin' => \App\Http\Middleware\SuperAdminMiddleware::class,
         'company_admin'=>\App\Http\Middleware\CompanyAdminMiddleware::class,
+        'permission' => \App\Http\Middleware\CheckEmployeePermission::class,
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
     ]);
     })
     
